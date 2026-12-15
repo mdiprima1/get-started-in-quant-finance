@@ -8,7 +8,7 @@ Markets interviews at banks and hedge funds test five things. AI tools are not a
 | Probability and brainteasers | Expected value, conditional probability, combinatorics | Zhou, *A Practical Guide to Quantitative Finance Interviews*: chapters 2 and 4. Crack, *Heard on the Street*. Five problems a week, written out in full. |
 | Statistics | Regression, distributions, hypothesis tests | Your own project. Explain every statistic you report. |
 | Markets | Current market levels, what moved and why, how options are priced | Read the *Financial Times* or *Wall Street Journal* markets pages daily. Know the S&P 500 level, the VIX level, the 10-year Treasury yield and the latest Fed decision on the morning of every interview. |
-| Coding | Python data manipulation, sometimes a short algorithm problem | Rewrite one function from your project each week without AI. Two LeetCode "easy" problems a week. |
+| Coding | Python data manipulation, sometimes a short algorithm problem | Rewrite one function from your project each week without AI, in a QuantConnect notebook. Two LeetCode "easy" problems a week on the LeetCode website. |
 
 Hedge fund and trading firm interviews weight probability and coding more heavily. Bank sales and trading interviews weight markets knowledge, a market pitch and fit more heavily. Prepare for both.
 

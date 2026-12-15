@@ -1,13 +1,15 @@
 # Setup
 
-Complete these steps in week 1. They take about four hours.
+Complete these steps in week 1. They take about three hours.
+
+You write and run all Python code in QuantConnect, in your web browser, on the free account. You install nothing on your computer.
 
 ## 1. GitHub
 
 1. Create a GitHub account at github.com, or use your existing one. Use a professional username, close to your real name. Recruiters see it.
 2. Create a new **public** repository on your own account. Recommended name: `quant-research`.
 3. Copy the files in [templates/student-repo/](../templates/student-repo/) into it. Edit the README with your name, university and one sentence about your goal.
-4. Install GitHub Desktop (desktop.github.com) if you have not used Git before. It lets you commit and push without the command line. Learn the command line later, with AI help.
+4. Add files through the GitHub website: open a folder in your repository, choose "Add file", then "Upload files", and write a short message that says what changed.
 5. Pin the repository on your GitHub profile page and add the link to your CV and your LinkedIn profile.
 
 Commit often, with short messages that say what changed. Your commit history shows an interviewer that you did the work over weeks, in a sequence.
@@ -22,27 +24,20 @@ Commit often, with short messages that say what changed. Your commit history sho
    - Algorithms: https://www.quantconnect.com/docs/v2/writing-algorithms/universes/index-options
    - Dataset: https://www.quantconnect.com/datasets/algoseek-us-index-options
 
-QuantConnect holds minute data for S&P 500 index options from January 2012. Its documentation states that the option data includes daily implied volatility and Greeks. The free tier is enough to start. If backtests queue or run out of memory, a paid tier is available; ask Marco before you pay for anything.
+QuantConnect holds minute data for S&P 500 index options from January 2012. Its documentation states that the option data includes daily implied volatility and Greeks. The program is designed for the free account. If you hit a limit on the free account, tell Marco before you pay for anything.
 
-QuantConnect code is Python. QuantConnect keeps your project code in its cloud. Copy every notebook and algorithm you write into your GitHub repository at the end of each working session, so the repository always holds your current work.
+QuantConnect keeps your project code in its cloud. At the end of each working session, download every notebook (.ipynb file) and algorithm (.py file) you changed from QuantConnect and upload it to your GitHub repository, so the repository always holds your current work.
 
 ## 3. AI tools
 
-Use at least two of these:
+Use at least two of these. All of them run in the web browser:
 
 | Tool | Use it for |
 |---|---|
 | Claude (claude.ai) or ChatGPT | Explaining concepts, planning analyses, reviewing your writing. |
-| Claude Code or OpenAI Codex | Writing, running and fixing code in your repository on your computer. |
 | QuantConnect's built-in AI assistant | Questions about the QuantConnect API. |
 
-QuantConnect also publishes an MCP server, a connector that lets Claude read QuantConnect's documentation and run backtests from a chat. Set it up in week 3 or later, after you know the platform by hand.
-
 Read [03-using-ai.md](03-using-ai.md) before you write code with AI.
-
-## 4. Python on your computer (optional in week 1)
-
-Install Python 3.11 or later from python.org, then `pandas`, `numpy`, `matplotlib`, `scipy` and `jupyter`. Ask an AI tool to walk you through it on your operating system. You need a local setup for interview coding practice, not for QuantConnect.
 
 ## Week 1 checklist
 

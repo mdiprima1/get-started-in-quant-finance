@@ -31,6 +31,8 @@ The project frames 0DTE options as a research subject: who pays whom, how much, 
 
 **Sample period.** A same-day expiry exists on every trading day from late May 2022. Use **1 June 2022** as the start of the sample so that every weekday has a contract. Hold back the most recent 12 months of data until week 10 (see "Method rules").
 
+**Platform.** You write and run all Python code in QuantConnect, in the web browser, on the free account. You install nothing on your computer.
+
 **Data.** QuantConnect holds minute bars for SPX and SPXW options from January 2012, with bid and ask quotes, trades and open interest. Its documentation states that the option universe data includes daily implied volatility and Greeks. Use the quote bars (bid and ask), not trade prices, to value options.
 
 # Core concepts
