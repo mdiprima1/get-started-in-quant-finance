@@ -53,6 +53,13 @@ resources/              reading list
 
 New projects and notes from coaching sessions are added here over time.
 
+## Contact
+
+| Person | Role | Email | Phone |
+|---|---|---|---|
+| Justin | Student, Yale University | justin.solimine@yale.edu | +1 (775) 338-5693 |
+| Marco Di Prima | Coach | | |
+
 ## Disclaimer
 
 This repository is for education. It contains no investment advice. Every result in it, and in your repository, is a backtest: a simulation on past data, which does not show what future trading would earn.
