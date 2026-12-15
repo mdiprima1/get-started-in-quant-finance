@@ -140,7 +140,7 @@ where S is the underlying price, σ is the implied volatility (annual) and T is 
 
 *Illustration (not market data):* at S = 6,000, σ = 15% and 6 of 6.5 trading hours left, T = (6/6.5)/252. The straddle is about 43.5 index points, a 0.72% expected move.
 
-- **Notebook:** for one day, 3 January 2023, find the at-the-money SPXW straddle expiring that day at 10:00. Compare its price with the S&P 500 move from 10:00 to the 16:00 close. Check every number by hand in a spreadsheet. This exercise is Hypothesis 1 for a single day.
+- **Notebook:** for one day, 3 January 2023, find the at-the-money SPXW straddle expiring that day at 10:00. Compare its price with the S&P 500 move from 10:00 to the 16:00 close. Check every number by hand in a separate notebook cell. This exercise is Hypothesis 1 for a single day.
 - **Strategy:** compare two backtests on SPY monthly options.
     a. Each month, buy the at-the-money straddle and hold it until the day before expiry.
     b. Each month, sell the same straddle.
@@ -192,11 +192,11 @@ On average, implied volatility on equity indices exceeds the volatility that fol
 A result counts only if the test was fair. Four rules make it fair: write the hypothesis before you look at the data; hold back the most recent data; include the cost of the bid-ask spread and commissions; check one day by hand.
 
 - **Notebook:** take the short put from Block 1 and define 20 variants: strikes from at the money to 10% below, and entry on different days of the month. Rank them on 2018 to 2022. Then run all 20 on 2023 to 2025. Does the best variant of the first period stay near the top in the second?
-- **Strategy:** run the Block 1 short put three ways.
-    a. Fills at the mid price, no commissions.
-    b. Fills at the bid when selling and at the ask when buying.
-    c. Version (b) plus QuantConnect's Interactive Brokers fee model.
-- **Compare:** the share of the return that trading costs consume.
+- **Strategy:** run the Block 1 short put two ways, both filled at the bid when selling and at the ask when buying.
+    a. No commissions.
+    b. QuantConnect's Interactive Brokers fee model.
+  Then, in a notebook, measure what the bid-ask spread cost: half the spread times the contracts traded, summed over all trades.
+- **Compare:** the share of the return that commissions and the bid-ask spread consume.
 - **Also:** write the pre-registration of Hypothesis 1 (see the template) and commit it to your repository.
 - **Check:** why does testing ten rule variations and reporting the best one overstate the result?
 
@@ -249,7 +249,7 @@ The **gamma flip** is the index level at which total GEX changes sign. Find it b
 
 **Exercises.**
 
-- **Notebook, week 8:** for one day, compute total GEX by hand in a spreadsheet for the 20 contracts nearest the index, then in code for the full chain. Plot GEX by strike. Then compute daily GEX for the whole period and plot it against the S&P 500 and the VIX. Compute the gamma flip on 20 dates.
+- **Notebook, week 8:** for one day, compute total GEX step by step for the 20 contracts nearest the index, then in code for the full chain. Plot GEX by strike. Then compute daily GEX for the whole period and plot it against the S&P 500 and the VIX. Compute the gamma flip on 20 dates.
 - **Validation, week 8:** several firms publish S&P 500 GEX charts, among them SqueezeMetrics (the originator of the measure) and SpotGamma. Compare the shape and the sign changes of your series with a published chart, and explain the differences in method.
 - **Strategy, week 9:** compare two backtests.
     a. The same-day short straddle from Hypothesis 1, every day.
@@ -312,7 +312,7 @@ Block 8 introduces these rules in week 4. All seven apply from week 4 onward.
 3. **Count your variations.** Record every rule variation you test (entry time, strikes, filters). Report the number in the paper. Ten variations tested and the best one reported is a weaker result than one rule tested once.
 4. **Use quotes, not trades.** Sell at the bid and buy at the ask. Value positions at the mid. Add commissions and exchange fees per contract (use QuantConnect's Interactive Brokers fee model as a starting point).
 5. **Check timestamps.** QuantConnect bars are stamped at the end of the bar. Confirm, for one day by hand, that the 10:00 prices you use were available at 10:00 and not later. Use only GEX from the previous close to decide a trade.
-6. **Check one day by hand.** For one day, compute every number in a spreadsheet from the raw data and compare it with your code.
+6. **Check one day by hand.** For one day, recompute every number step by step in a separate notebook cell from the raw data and compare it with your code. QuantConnect's terms forbid taking its data off the platform, so do the check inside QuantConnect.
 7. **Report every number with its period.** "From 1 June 2022 to 31 December 2025 (n = 900 trading days)": the count here is an example; use your own.
 
 # 12-week plan

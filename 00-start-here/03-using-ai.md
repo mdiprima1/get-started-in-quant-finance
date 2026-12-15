@@ -6,7 +6,7 @@ AI tools write most of the code in this program. You remain responsible for ever
 
 1. **You write the question; the AI writes the code.** Write the hypothesis, the data, the period and the calculation in plain English first. Give that text to the AI. A precise request produces correct code; a vague request produces plausible code.
 2. **Ask for small pieces.** Request one function or one notebook cell at a time. Run it and check the output before you ask for the next piece.
-3. **Check every result by hand once.** For one day, compute the number yourself in a spreadsheet or on paper and compare it with the code's output. If they differ, the code is wrong until you prove otherwise.
+3. **Check every result by hand once.** For one day, recompute the number step by step in a separate notebook cell, using only arithmetic you can follow, and compare it with the code's output. Do not copy QuantConnect data out of the platform to do this. If they differ, the code is wrong until you prove otherwise.
 4. **Check the API against the documentation.** AI tools often invent QuantConnect functions or use old names. When code fails, paste the error and the relevant documentation page into the AI, not the error alone.
 5. **Ask the AI to explain, then explain it back.** After each piece of code, ask: "Explain this line by line." Then close the chat and explain it out loud in your own words. If you cannot, you do not understand it yet.
 6. **Ask the AI to attack your result.** Use a second chat with this request: "Here is my method and result. List every way this result could be wrong: look-ahead bias, survivorship, wrong timestamps, missing costs, overfitting." Address each point in your notes.

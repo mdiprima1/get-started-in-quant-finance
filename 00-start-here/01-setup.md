@@ -26,7 +26,11 @@ Commit often, with short messages that say what changed. Your commit history sho
 
 QuantConnect holds minute data for S&P 500 index options from January 2012. Its documentation states that the option data includes daily implied volatility and Greeks. The program is designed for the free account. If you hit a limit on the free account, tell Marco before you pay for anything.
 
-QuantConnect keeps your project code in its cloud. At the end of each working session, download every notebook (.ipynb file) and algorithm (.py file) you changed from QuantConnect and upload it to your GitHub repository, so the repository always holds your current work.
+QuantConnect keeps your project code in its cloud. At the end of each working session, copy the code you changed into your GitHub repository: algorithms as `.py` files, and notebook code cells as a `.py` file or a notebook with all outputs cleared.
+
+**QuantConnect's data rules.** QuantConnect's terms of service forbid taking its data off the platform: prices, quotes, implied volatility, Greeks and open interest, in any form, including notebook outputs, logs, spreadsheets and screenshots of data tables. Commit code, strategy statistics (returns, volatility, drawdowns) and equity-curve charts. Do not commit raw data or notebook outputs that show it. Check numbers by hand inside QuantConnect, in a separate notebook cell. If you are unsure whether something counts as data, ask Marco.
+
+**Free-account limits.** The free account has one research node, a 15-minute limit per notebook cell, 25 files and 32 KB per file in a project, and no Object Store (QuantConnect's cloud file storage). Split long calculations into several cells.
 
 ## 3. AI tools
 
