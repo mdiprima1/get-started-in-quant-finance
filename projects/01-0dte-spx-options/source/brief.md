@@ -1,6 +1,6 @@
 ---
 title: "Project 1: Same-Day S&P 500 Index Options"
-subtitle: "Project brief, hypotheses and 12-week plan"
+subtitle: "Project brief: building blocks, hypotheses and 12-week plan"
 author: "Prepared by Marco Di Prima for Justin, Yale University"
 date: "15 December 2026"
 ---
@@ -35,29 +35,105 @@ The project frames 0DTE options as a research subject: who pays whom, how much, 
 
 **Data.** QuantConnect holds minute bars for SPX and SPXW options from January 2012, with bid and ask quotes, trades and open interest. Its documentation states that the option universe data includes daily implied volatility and Greeks. Use the quote bars (bid and ask), not trade prices, to value options.
 
-# Core concepts
+# How the program is built
 
-You need five ideas before you test anything. Learn them in weeks 1–3 from Natenberg chapters 1–9 and with an AI tool as tutor.
+The program has three stages. Each stage builds on the one before it.
 
-**1. Implied volatility.** The volatility that, entered into the Black-Scholes formula, reproduces the market price of an option. It is the market's price for future movement, quoted as an annual percentage.
+| Stage | Weeks | Goal |
+|---|---|---|
+| 1. Foundations | 1–3 | Learn eight building blocks, one at a time, each with a short QuantConnect exercise |
+| 2. Core research | 4–8 | Test Hypothesis 1 on every trading day, then turn it into a backtest |
+| 3. Depth | 9–12 | Add one extension, test robustness, run the held-back year, write the paper |
 
-**2. Realised volatility.** The volatility the index actually shows over a period, measured from its price changes.
+You move from stage 1 to stage 2 when you can explain all eight building blocks to Marco without notes.
 
-**3. The straddle as the market's expected move.** A straddle is one call and one put at the same strike. When the strike is at the current index level, the straddle price approximates the market's expected absolute move until expiry:
+**Ignore these until the week shown.** They matter, but they get in the way of the foundations:
 
-<p class="formula">Straddle ≈ √(2/π) × S × σ × √T ≈ 0.8 × S × σ × √T</p>
+| Topic | When it enters |
+|---|---|
+| The QuantConnect algorithm (backtest) code | Week 7 |
+| Commissions, exchange fees and margin | Week 8 |
+| Formal significance tests that allow for related days | Week 9 |
+| Hypotheses 2 to 5 | Week 9 |
+| The mathematical derivation of Black-Scholes | Not needed in this program |
 
-where S is the index level, σ is implied volatility (annual) and T is the time to expiry in years.
+# The eight building blocks (weeks 1–3)
+
+Each block has the idea, a short exercise in a QuantConnect notebook, and one check question. Learn each block from Natenberg and with an AI tool as tutor. Write your answer to the check question in your weekly log.
+
+## Block 1: what an option is
+
+A call gives its owner the right to buy the index at a fixed price, the strike, at expiry. A put gives the right to sell at the strike. SPX options settle in cash: at expiry the owner of a call receives (index − strike) × 100 dollars if that amount is positive, and nothing otherwise.
+
+- **Exercise:** plot the value at expiry of a 6,000 call, a 6,000 put and a 6,000 straddle (one call plus one put) for index levels from 5,800 to 6,200.
+- **Check:** SPX closes at 6,030. What does the owner of one 6,000 straddle receive?
+
+## Block 2: what determines an option's price
+
+An option's price has two parts: intrinsic value (what it pays if it expired now) and time value (the rest). Five inputs determine the price: the index level, the strike, the time to expiry, the volatility and the interest rate. Four of the five are known. Volatility is the only input the market must estimate.
+
+- **Check:** why is an at-the-money option worth more with one week to expiry than with one hour?
+
+## Block 3: volatility, measured
+
+Realised volatility is the standard deviation of the index's returns, converted to an annual figure. For daily returns, multiply by √252, because a year has about 252 trading days.
+
+- **Exercise:** load SPX daily closes for 2023 to 2025. Compute and plot the 20-day realised volatility.
+- **Check:** a daily standard deviation of 1% equals what annual volatility?
+
+## Block 4: Black-Scholes as a pricing machine
+
+The Black-Scholes formula takes the five inputs from Block 2 and returns an option price. Use it; do not derive it. Run in reverse, it answers a second question: which volatility makes the formula's price equal the market price? That number is the **implied volatility**, the market's price for future movement.
+
+- **Exercise:** ask an AI tool to write a Black-Scholes function in your notebook. Price a call. Then find, by trial, the volatility that reproduces a given price.
+- **Check:** the market price of an option rises and nothing else changes. What happened to its implied volatility?
+
+## Block 5: the straddle and the expected move
+
+When the strike equals the current index level, the straddle price approximates the market's expected absolute move until expiry:
+
+<p class="formula">Straddle ≈ 0.8 × S × σ × √T</p>
+
+where S is the index level, σ is the implied volatility (annual) and T is the time to expiry in years.
 
 *Illustration (not market data):* at S = 6,000, σ = 15% and 6 of 6.5 trading hours left, T = (6/6.5)/252. The straddle is about 43.5 index points, a 0.72% expected move.
 
-**4. The volatility risk premium.** On average, implied volatility on equity indices exceeds the volatility that follows. Option buyers pay for insurance; option sellers collect the premium and absorb the occasional large loss. Carr and Wu (2009) document this for longer-dated options. Whether it exists, and how large it is, for options that live six hours is an open question.
+- **Exercise:** for one day, 3 January 2023, find the at-the-money SPXW straddle expiring that day at 10:00. Compare its price with the index move from 10:00 to the 16:00 close. Check every number by hand in a spreadsheet. This exercise is Hypothesis 1 for a single day.
+- **Check:** the straddle costs 40 points and the index moves 25 points by the close. Who gains, the buyer or the seller, and how many dollars per contract, before costs?
 
-**5. The Greeks of a dying option.** As expiry approaches, an at-the-money option's gamma (how fast its delta changes as the index moves) rises sharply and its theta (the value it loses each hour) accelerates. A seller of a 0DTE straddle collects theta all day and takes a loss whenever the index moves further than the straddle priced. This trade-off is the whole project.
+## Block 6: the Greeks, as intuition
+
+The Greeks measure how an option's price reacts to change:
+
+- **Delta:** the change in option price for a 1-point move in the index.
+- **Gamma:** the change in delta for a 1-point move in the index.
+- **Theta:** the value the option loses as time passes.
+- **Vega:** the change in option price for a 1-point change in implied volatility.
+
+Near expiry, an at-the-money option's gamma rises sharply and its theta accelerates. A seller of a same-day straddle collects theta all day and loses whenever the index moves further than the straddle priced. This trade-off is the subject of the whole project.
+
+- **Exercise:** with your Black-Scholes function, plot the delta and gamma of an at-the-money call as the time left falls from 6.5 hours to 10 minutes.
+- **Check:** why is the seller of a same-day straddle most exposed in the last hour of trading?
+
+## Block 7: the volatility risk premium
+
+On average, implied volatility on equity indices exceeds the volatility that follows. Option buyers pay for protection; option sellers collect the premium and absorb occasional large losses. Carr and Wu (2009) document this for options with weeks or months to expiry. Whether it holds for options that live six hours is the question of this project.
+
+- **Exercise:** plot the VIX index (the 30-day implied volatility of the S&P 500) against the realised volatility of the following 30 days, for 2023 to 2025.
+- **Check:** why would an investor pay more for options than they are worth on average?
+
+## Block 8: a fair test
+
+A result counts only if the test was fair. Four rules make it fair: write the hypothesis before you look at the data; hold back the most recent data; include the cost of the bid-ask spread; check one day by hand.
+
+- **Exercise:** write the pre-registration of Hypothesis 1 (see the template) and commit it to your repository.
+- **Check:** why does testing ten rule variations and reporting the best one overstate the result?
+
+**Readiness check, end of week 3.** Marco asks the eight check questions in a 30-minute call. When you answer them without notes, stage 2 starts.
 
 # Hypotheses
 
-Five hypotheses follow. Each one teaches a different part of options. **Start with Hypothesis 1.** It is the foundation for every other hypothesis, and it produces a publishable result by week 5. Hypotheses 2 to 5 are extensions; choose one or two in week 6 with Marco.
+**Hypothesis 1 is the project.** Hypotheses 2 to 5 are extensions: read them after week 6, and choose one with Marco in week 9.
 
 ## Hypothesis 1 (core): same-day options price more movement than occurs
 
@@ -66,10 +142,10 @@ Five hypotheses follow. Each one teaches a different part of options. **Start wi
 | Item | Specification |
 |---|---|
 | Measurement, per day | Implied move I = straddle mid at 10:00 ÷ SPX at 10:00. Realised move R = abs(SPX close − SPX at 10:00) ÷ SPX at 10:00. |
-| Test statistic | Mean of I − R, its t-statistic, the share of days with I > R, and the ratio of average R to average I |
-| Decision rule | Support if the mean of I − R is positive with a t-statistic above 2, computed with standard errors that allow for autocorrelation (Newey-West) |
-| Trading version (weeks 6–8) | Sell the straddle at the bid at 10:00, hold to settlement, pay commissions and fees. Report daily profit and loss, total return on margin, the worst day and the worst month |
-| What it teaches | Implied versus realised volatility, the straddle formula, the volatility risk premium, bid-ask costs, tail risk |
+| Result to report (week 6) | Average I, average R, average I − R, and the share of days with I > R |
+| Decision rule | Support if I exceeds R on average and on more than half of the days. In week 9 you add a formal significance test |
+| Trading version (weeks 7–8) | Sell the straddle at the bid at 10:00 and hold to settlement. Report daily profit and loss, the worst day and the worst month |
+| What it teaches | Implied versus realised volatility, the straddle, the volatility risk premium, bid-ask costs, the risk of rare large losses |
 
 Why 10:00 and not 09:30: the first 30 minutes after the open have wide bid-ask spreads and unstable quotes. Test 09:45 and 10:30 as variations in week 9.
 
@@ -99,10 +175,12 @@ This hypothesis teaches market microstructure and dealer hedging: dealers who ar
 
 # Method rules
 
+Rules 1, 2, 6 and 7 apply from week 3. Rules 3, 4 and 5 apply from week 7, when you build the backtest.
+
 1. **Pre-register.** Before you compute any result, commit to your repository the hypothesis, data, period, measurement and decision rule. The commit date records the order.
 2. **Hold back data.** The sample runs from 1 June 2022. Keep the most recent 12 months untouched. You examine the held-back period once, in week 10, with the final rules.
 3. **Count your variations.** Record every rule variation you test (entry time, strikes, stop-loss). Report the number in the paper. Ten variations tested and the best one reported is a weaker result than one rule tested once.
-4. **Use quotes, not trades.** Sell at the bid and buy at the ask. Value positions at the mid. Add commissions and exchange fees per contract (use QuantConnect's Interactive Brokers fee model as a starting point).
+4. **Use quotes, not trades.** Sell at the bid and buy at the ask. Value positions at the mid. Add commissions and exchange fees per contract (from week 8; use QuantConnect's Interactive Brokers fee model as a starting point).
 5. **Check timestamps.** QuantConnect bars are stamped at the end of the bar. Confirm, for one day by hand, that the 10:00 prices you use were available at 10:00 and not later.
 6. **Check one day by hand.** For one day, compute every number in a spreadsheet from the raw bars and compare it with your code.
 7. **Report every number with its period.** "From 1 June 2022 to 31 December 2025 (n = 900 trading days)" — the count here is an example; use your own.
@@ -111,15 +189,15 @@ This hypothesis teaches market microstructure and dealer hedging: dealers who ar
 
 | Week | Dates (2027) | Work | Committed result |
 |---|---|---|---|
-| 1 | 4–10 Jan | Setup; QuantConnect Boot Camp; Natenberg ch. 1–3 | Public repository; first notebook cell runs |
-| 2 | 11–17 Jan | Pull one day of SPXW quotes; plot the 10:00 smile; compute the straddle; check by hand | `01_first_day.ipynb`; pre-registration of Hypothesis 1; CV entry |
-| 3 | 18–24 Jan | Build the daily dataset for one month; fix data problems | Dataset for one month, with a data-problems note |
-| 4 | 25–31 Jan | Extend the dataset to the full in-sample period | `02_dataset.ipynb`; one row per day |
-| 5 | 1–7 Feb | Test Hypothesis 1 | `03_hypothesis_test.ipynb`; first result in the weekly log |
-| 6 | 8–14 Feb | Write the QuantConnect algorithm that sells the 10:00 straddle; choose extension hypotheses | First backtest; pre-registration of extensions |
-| 7 | 15–21 Feb | Add costs, margin and risk reporting; check fills against the notebook | Backtest matches the notebook within costs |
-| 8 | 22–28 Feb | Run the extension hypotheses | Results for Hypotheses 2–5 as chosen |
-| 9 | 1–7 Mar | Robustness: entry times, sub-periods (2022, 2023, 2024, 2025), stop-loss variants | Robustness table with the count of variations |
+| 1 | 4–10 Jan | Setup; QuantConnect Boot Camp; Blocks 1–2; Natenberg ch. 1–3 | Public repository; `00_payoffs.ipynb` |
+| 2 | 11–17 Jan | Blocks 3–4; Natenberg ch. 4–6 | `01_volatility.ipynb`; `02_black_scholes.ipynb`; CV entry |
+| 3 | 18–24 Jan | Blocks 5–8; readiness check with Marco | `03_first_day.ipynb`, checked by hand; pre-registration of Hypothesis 1 |
+| 4 | 25–31 Jan | Build the daily dataset for one month; fix data problems | One month of data, with a data-problems note |
+| 5 | 1–7 Feb | Extend the dataset to the full in-sample period | `04_dataset.ipynb`; one row per day |
+| 6 | 8–14 Feb | Test Hypothesis 1 | `05_hypothesis_test.ipynb`; first result in the weekly log |
+| 7 | 15–21 Feb | Write the QuantConnect algorithm that sells the 10:00 straddle at the bid | First backtest |
+| 8 | 22–28 Feb | Add commissions, fees and margin; check the backtest against the notebook | Backtest matches the notebook within costs |
+| 9 | 1–7 Mar | One extension hypothesis; formal significance test; robustness by year and entry time | Extension result; robustness table with the count of variations |
 | 10 | 8–14 Mar | Run the final rules once on the held-back 12 months | Held-back result, reported whatever it shows |
 | 11 | 15–21 Mar | Write the paper; mock interview with Marco | Paper draft |
 | 12 | 22–28 Mar | Final paper, repository README, CV result line | Paper PDF; final README |

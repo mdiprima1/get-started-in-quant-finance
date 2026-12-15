@@ -36,7 +36,7 @@ Add the project to your CV in week 2, as soon as the first notebook runs. Update
 > - Building a dataset of intraday SPX option prices for every trading day since May 2022 on QuantConnect, in Python.
 > - Testing whether same-day options are priced above the index moves they insure, net of trading costs.
 
-**Final version (week 12)** replaces the second bullet with the measured result, with its period: for example, "Found that X, over 2 May 2022 – 31 Dec 2025; the result [held / did not hold] on the 2026 held-back year."
+**Final version (week 12)** replaces the second bullet with the measured result, with its period: for example, "Found that X, over 1 June 2022 – 31 Dec 2025; the result [held / did not hold] on the 2026 held-back year."
 
 A negative result is a valid CV entry. A clear test that rejects a popular trading idea is good research.
 

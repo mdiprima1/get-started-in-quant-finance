@@ -13,9 +13,9 @@ AI tools write most of the code in this program. You remain responsible for ever
 7. **Keep a prompt log.** Save the prompts that produced important code in your project folder (`prompts.md`). It shows how you work and lets you reproduce the work.
 8. **Never let the AI write your conclusions.** The AI can edit your paper for clarity. The findings and their interpretation are yours.
 
-## A useful first prompt
+## A sample prompt for the Block 5 exercise (week 3)
 
-> I am a university student learning options research on QuantConnect. I want to measure, for every trading day from 2 May 2022 to 31 December 2025, the price at 10:00 New York time of the at-the-money SPXW call and put that expire the same day, and the S&P 500 index level at 10:00 and at 16:00. Write a QuantConnect research notebook cell that does this for one day only, 3 January 2023, and prints the result. Use the current QuantConnect Python API (snake_case names). Use the documentation at https://www.quantconnect.com/docs/v2/research-environment/datasets/index-options. Explain each line.
+> I am a university student learning options research on QuantConnect. I want to measure, for every trading day from 1 June 2022 to 31 December 2025, the price at 10:00 New York time of the at-the-money SPXW call and put that expire the same day, and the S&P 500 index level at 10:00 and at 16:00. Write a QuantConnect research notebook cell that does this for one day only, 3 January 2023, and prints the result. Use the current QuantConnect Python API (snake_case names). Use the documentation at https://www.quantconnect.com/docs/v2/research-environment/datasets/index-options. Explain each line.
 
 ## Where AI is not allowed
 

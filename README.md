@@ -19,13 +19,13 @@ Summer 2028 internship applications at the large banks open in January 2027. The
 
 | Weeks | Dates (2027) | Outcome |
 |---|---|---|
-| 1–2 | 4 Jan – 17 Jan | Your repository is public, your first notebook runs, and your CV lists the project. |
-| 3–5 | 18 Jan – 7 Feb | You measure the core hypothesis on every trading day since May 2022. |
-| 6–8 | 8 Feb – 28 Feb | You turn the measurement into a backtest with realistic trading costs. |
-| 9–10 | 1 Mar – 14 Mar | You test whether the result survives other periods, other rules and a held-back final year. |
+| 1–3 | 4 Jan – 24 Jan | **Foundations.** You learn eight building blocks of options, one at a time, each with a short exercise. Your repository is public and your CV lists the project. |
+| 4–6 | 25 Jan – 14 Feb | You measure the core hypothesis on every trading day since June 2022. |
+| 7–8 | 15 Feb – 28 Feb | You turn the measurement into a backtest with realistic trading costs. |
+| 9–10 | 1 Mar – 14 Mar | You add one extension and test whether the result survives other periods, other rules and a held-back final year. |
 | 11–12 | 15 Mar – 28 Mar | You write the paper and practise explaining the project in an interview. |
 
-Interview preparation runs in parallel every week. Apply as soon as applications open; do not wait for the project to finish. An interviewer values a project in progress that you understand more than a finished project you cannot explain.
+The foundations come first on purpose: you learn each concept with a small exercise before you handle large datasets or trading costs. Interview preparation runs in parallel every week. Apply as soon as applications open; do not wait for the project to finish. An interviewer values a project in progress that you understand more than a finished project you cannot explain.
 
 ## How to use this repository
 
