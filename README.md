@@ -36,9 +36,10 @@ Read the files in this order:
 1. [00-start-here/01-setup.md](00-start-here/01-setup.md): accounts and tools, and how to create your own repository.
 2. [00-start-here/02-how-we-work.md](00-start-here/02-how-we-work.md): the weekly coaching routine.
 3. [00-start-here/03-using-ai.md](00-start-here/03-using-ai.md): the rules for building research with AI.
-4. [projects/01-0dte-spx-options/](projects/01-0dte-spx-options/): the first project. Start with the PDF brief.
-5. [01-interview-prep/README.md](01-interview-prep/README.md): the weekly interview drills and the CV entry.
-6. [resources/reading-list.md](resources/reading-list.md): books and papers, in the order to read them.
+4. [tutor/README.md](tutor/README.md): set up the program tutor, an AI assistant primed for this program and for QuantConnect, in Claude or ChatGPT.
+5. [projects/01-0dte-spx-options/](projects/01-0dte-spx-options/): the first project. Start with the PDF brief.
+6. [01-interview-prep/README.md](01-interview-prep/README.md): the weekly interview drills and the CV entry.
+7. [resources/reading-list.md](resources/reading-list.md): books and papers, in the order to read them.
 
 [templates/student-repo/](templates/student-repo/) holds files to copy into your own repository.
 
@@ -50,6 +51,7 @@ Read the files in this order:
 projects/
   01-0dte-spx-options/  project brief (PDF) and hypotheses
 templates/student-repo/ files to copy into your own repository
+tutor/                  the program tutor: instructions and knowledge files for Claude or ChatGPT
 resources/              reading list
 ```
 

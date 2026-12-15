@@ -41,11 +41,13 @@ Use at least two of these. All of them run in the web browser:
 | Claude (claude.ai) or ChatGPT | Explaining concepts, planning analyses, reviewing your writing. |
 | QuantConnect's built-in AI assistant | Questions about the QuantConnect API. |
 
+Then set up the program tutor, following [tutor/README.md](../tutor/README.md). It takes about 10 minutes and gives your AI tool the program, a QuantConnect reference and tested code examples.
+
 Read [03-using-ai.md](03-using-ai.md) before you write code with AI.
 
 ## Week 1 checklist
 
 - [ ] GitHub repository is public, with your README.
 - [ ] QuantConnect account works and one notebook cell runs.
-- [ ] Two AI tools are set up.
+- [ ] Two AI tools are set up, and the program tutor runs in one of them.
 - [ ] Repository link is on your CV and LinkedIn.
