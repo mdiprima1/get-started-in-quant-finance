@@ -9,7 +9,7 @@
 3. Volatility, measured
 4. Black-Scholes as a pricing machine
 5. The straddle and the expected move
-6. The Greeks, as intuition
+6. The Greeks, first and second order
 7. The volatility risk premium
 8. A fair test
 
@@ -17,24 +17,24 @@ Each block has a notebook exercise, a strategy exercise (two or three QuantConne
 
 Stage 2 starts when you can explain all eight without notes.
 
-## The question
+## Required research (weeks 5–11)
 
-Are same-day S&P 500 options priced above the index moves they insure, and does the difference survive trading costs?
+| Part | Weeks | Question |
+|---|---|---|
+| Hypothesis 1 | 5–7 | At 10:00 New York time, does the at-the-money same-day straddle price a larger move than the index makes by the 16:00 close, and does the difference survive trading costs? |
+| GEX index and Hypothesis 2 | 8–9 | Build a daily index of market maker gamma (GEX) in QuantConnect. Does the S&P 500 move more on days when dealers are short gamma? |
+| Core volatility strategies | 10 | How do put-writing, covered calls, short strangles, iron condors, delta-hedged short straddles, protective puts and same-day short straddles compare on return, risk and stress periods? |
 
-## Hypotheses
+The held-back final year is tested once, in week 11, for all three parts.
 
-| # | Hypothesis | Teaches | When |
-|---|---|---|---|
-| 1 | At 10:00 New York time, the at-the-money same-day straddle prices a larger move than the index makes by the 16:00 close. | Implied versus realised volatility, the volatility risk premium, trading costs | Core: weeks 4–8 |
-| 2 | The premium differs on Federal Reserve decision days. | Event volatility, small samples | Extension |
-| 3 | Out-of-the-money options carry more premium than at-the-money options; iron condors cap the loss. | Volatility smile and skew, defined risk | Extension |
-| 4 | The premium per hour is larger for straddles sold in the morning than in the afternoon. | Theta decay, gamma, intraday volatility | Extension |
-| 5 | The index closes near the strike with the largest open interest on expiry days. | Dealer hedging, market microstructure | Advanced |
+## Optional extensions (after week 10)
 
-Hypothesis 1 is the project. Choose one extension with Marco in week 9.
+1. The same-day premium on Federal Reserve decision days.
+2. The same-day premium by time of day.
+3. Index pinning near the strike with the largest open interest.
 
 ## Data
 
-QuantConnect US Index Options: SPXW minute quotes, trades and open interest, with daily implied volatility and Greeks. A same-day expiry exists on every weekday from 19 May 2022; the sample starts on 1 June 2022.
+QuantConnect US Index Options: SPXW minute quotes, trades and open interest. QuantConnect US Index Option Universe: daily open interest, implied volatility and Greeks for every SPX and SPXW contract, used for the GEX index. Building blocks: SPY and its monthly options. A same-day expiry exists on every weekday from 19 May 2022; the sample starts on 1 June 2022.
 
 The PDF is built from [source/brief.md](source/brief.md) with `source/build.sh` (pandoc and weasyprint).

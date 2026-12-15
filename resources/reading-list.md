@@ -18,6 +18,12 @@ Read in this order. Skim first; return to chapters when the project needs them.
 
 Ask an AI tool to summarise each paper first, then read the introduction, the data section and the main results table yourself.
 
+## Market maker gamma
+
+1. SqueezeMetrics (2017). "Gamma Exposure (GEX)." White paper. The original definition of GEX.
+2. Ni, S. X., Pearson, N. D., Poteshman, A. M. and White, J. (2021). "Does Option Trading Have a Pervasive Impact on Underlying Stock Prices?" *Review of Financial Studies* 34(4). Evidence that market maker hedging changes stock volatility.
+3. Barbon, A. and Buraschi, A. (2021). "Gamma Fragility." Working paper. Dealer gamma imbalances and intraday momentum and reversal.
+
 ## Research method
 
 1. Bailey, D. and López de Prado, M. (2014). "The Deflated Sharpe Ratio: Correcting for Selection Bias, Backtest Overfitting and Non-Normality." *Journal of Portfolio Management* 40(5). Why testing many rule variations inflates results.

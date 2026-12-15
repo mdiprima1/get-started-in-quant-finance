@@ -22,9 +22,13 @@ The project gives you a story that no other candidate has. Prepare these answers
 4. **How did you model trading costs and fills?**
 5. **How do you know your result is not overfitting?** Name the data you held back and the number of rule variations you tried.
 6. **What was the worst day for your strategy, and what happened in the market that day?**
-7. **What would you change if you had a trading desk's data and systems?**
+7. **What is GEX, how did you compute it, and what assumption does it rest on?**
+8. **Dealers are short gamma and the market falls 2% before lunch. What happens next, and why?**
+9. **Explain vanna and charm, and why they matter to a dealer on expiry day.**
+10. **Which of the seven volatility strategies would you hold through a crash, and which would you avoid?**
+11. **What would you change if you had a trading desk's data and systems?**
 
-Marco runs a mock interview on these questions in week 11.
+Marco runs a mock interview on these questions in week 12.
 
 ## CV entry
 
@@ -35,6 +39,7 @@ Add the project to your CV in week 2, as soon as the first notebook runs. Update
 > **Same-day S&P 500 options research** (independent project, Jan 2027 – present) · github.com/your-username/quant-research
 > - Building a dataset of intraday SPX option prices for every trading day since May 2022 on QuantConnect, in Python.
 > - Testing whether same-day options are priced above the index moves they insure, net of trading costs.
+> - Building a daily index of options market maker gamma exposure (GEX) and evaluating seven core volatility strategies.
 
 **Final version (week 12)** replaces the second bullet with the measured result, with its period: for example, "Found that X, over 1 June 2022 – 31 Dec 2025; the result [held / did not hold] on the 2026 held-back year."
 

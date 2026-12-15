@@ -10,7 +10,7 @@
 
 1. **Results before polish.** Every week ends with a committed result: a number, a chart or a failed test. A failed test is a result.
 2. **Write the hypothesis before you look at the data.** Commit the hypothesis, the test and the decision rule first. The commit date proves the order. This is called pre-registration.
-3. **Hold back the most recent 12 months of data** until week 10. You test on it once, at the end. A result that only works on data you have already examined is not evidence.
+3. **Hold back the most recent 12 months of data** until week 11. You test on it once, at the end. A result that only works on data you have already examined is not evidence.
 4. **Every number states its period and its data.** Write "SPX 0DTE options, 1 June 2022 to 31 Dec 2025, 10:00 to 16:00 ET", not "over the sample".
 5. **Model the trading costs.** Sell at the bid and buy at the ask. Add commissions and exchange fees. A short-option strategy that ignores the bid-ask spread is not a result.
 6. **You must be able to explain every line of code.** See [03-using-ai.md](03-using-ai.md).
