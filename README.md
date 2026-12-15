@@ -58,7 +58,7 @@ New projects and notes from coaching sessions are added here over time.
 | Person | Role | Email | Phone |
 |---|---|---|---|
 | Justin | Student, Yale University | justin.solimine@yale.edu | +1 (775) 338-5693 |
-| Marco Di Prima | Coach | | |
+| Marco Di Prima | Coach | mdiprima@mac.com | +1 (480) 440-0103 |
 
 ## Disclaimer
 
