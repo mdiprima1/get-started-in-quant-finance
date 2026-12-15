@@ -2,7 +2,7 @@
 
 **Read first:** [0DTE-SPX-Options-Project-Brief.pdf](0DTE-SPX-Options-Project-Brief.pdf). It holds the eight building blocks, the five hypotheses, the method rules and the 12-week plan.
 
-## Building blocks (weeks 1–3)
+## Building blocks (weeks 1–4)
 
 1. What an option is
 2. What determines an option's price
@@ -13,7 +13,9 @@
 7. The volatility risk premium
 8. A fair test
 
-Each block has a short QuantConnect exercise and one check question. Stage 2 starts when you can explain all eight without notes.
+Each block has a notebook exercise, a strategy exercise (two or three QuantConnect backtests on SPY and its monthly options, compared over 2018–2025) and one check question. Example, Block 1: buy and hold SPY; buy monthly calls instead; sell monthly puts instead; compare the payouts in rising, flat and falling months.
+
+Stage 2 starts when you can explain all eight without notes.
 
 ## The question
 
@@ -23,7 +25,7 @@ Are same-day S&P 500 options priced above the index moves they insure, and does 
 
 | # | Hypothesis | Teaches | When |
 |---|---|---|---|
-| 1 | At 10:00 New York time, the at-the-money same-day straddle prices a larger move than the index makes by the 16:00 close. | Implied versus realised volatility, the volatility risk premium, trading costs | Core: weeks 3–8 |
+| 1 | At 10:00 New York time, the at-the-money same-day straddle prices a larger move than the index makes by the 16:00 close. | Implied versus realised volatility, the volatility risk premium, trading costs | Core: weeks 4–8 |
 | 2 | The premium differs on Federal Reserve decision days. | Event volatility, small samples | Extension |
 | 3 | Out-of-the-money options carry more premium than at-the-money options; iron condors cap the loss. | Volatility smile and skew, defined risk | Extension |
 | 4 | The premium per hour is larger for straddles sold in the morning than in the afternoon. | Theta decay, gamma, intraday volatility | Extension |

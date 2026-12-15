@@ -17,7 +17,7 @@ Commit often, with short messages that say what changed. Your commit history sho
 ## 2. QuantConnect
 
 1. Create a free account at quantconnect.com.
-2. Complete the free "Boot Camp" tutorials on options (search the Learning Center for "Boot Camp"). They teach the platform's structure: algorithms, research notebooks, data and backtests.
+2. Complete the free "Boot Camp" tutorials on US equities and on options (search the Learning Center for "Boot Camp"). They teach the platform's structure: algorithms, research notebooks, data and backtests.
 3. Open a research notebook (a Jupyter notebook that runs in QuantConnect's cloud, next to its data). Run one cell that loads the S&P 500 index.
 4. Read the documentation pages on index options:
    - Research notebooks: https://www.quantconnect.com/docs/v2/research-environment/datasets/index-options
