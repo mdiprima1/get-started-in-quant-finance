@@ -1,8 +1,8 @@
 # Get Started in Quant Finance
 
-This repository is a coaching guide for a university student who wants a markets role at an investment bank or a hedge fund. It is maintained by Marco Di Prima, a former Managing Director at JPMorgan and Lehman Brothers.
+This repository is a coaching guide from Marco Di Prima for Justin, a sophomore at Yale University who wants a markets role at an investment bank or a hedge fund. Marco is a former Managing Director at JPMorgan and Lehman Brothers and coaches Justin through this program.
 
-This repository holds guidance only. **You build your own work in your own GitHub repository.** Recruiters and interviewers look at your repository, not this one.
+Justin: this repository holds guidance only. **You build your own work in your own GitHub repository.** Recruiters and interviewers look at your repository, not this one.
 
 ## What you finish with
 

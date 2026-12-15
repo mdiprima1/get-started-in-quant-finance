@@ -1,7 +1,7 @@
 ---
 title: "Project 1: Same-Day S&P 500 Index Options"
 subtitle: "Project brief, hypotheses and 12-week plan"
-author: "Marco Di Prima"
+author: "Prepared by Marco Di Prima for Justin, Yale University"
 date: "15 December 2026"
 ---
 
